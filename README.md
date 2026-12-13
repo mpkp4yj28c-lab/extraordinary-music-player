@@ -6,7 +6,7 @@
 
 界面预览
 ![主界面](images/冰川蓝.png)
-![主界面](images/复古木.png)[主界面](images/复古木.png)
+![主界面](images/复古木.png)
 
 仓库根目录/
 ├── main.py                 # 主程序
