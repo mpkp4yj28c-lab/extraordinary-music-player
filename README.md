@@ -16,7 +16,24 @@
 
 ```text
 仓库根目录/
-├── main.py           # 主程序
+├── main.py           # 应用入口
+├── music_player/
+│   ├── audio_preflight.py       # imageio_ffmpeg 修复播放坏帧
+│   ├── playback_error_monitor.py    # 监听多媒体播放器错误并标记
+│   ├── compat.py        # PySide6/Pillow/Mutagen 可选依赖兼容
+│   ├── config.py        # 常量、主题和默认设置
+│   ├── metadata.py      # 音频元数据与文本编码
+│   ├── ui.py            # 标题栏、歌词浮层和图像控件
+│   ├── settings_dialog.py     # 设置窗口
+│   ├── player.py        # 播放器主窗口与业务逻辑
+│   └── organizer/       # 音乐文件乱码修复功能
+│       ├── __init__.py
+│       ├── config.py
+│       ├── cleaner.py
+│       ├── metadata_processor.py
+│       ├── service.py
+│       └── dialog.py
+├── requirements.txt  # Python 依赖
 ├── README.md         # 项目介绍与界面截图
 ├── images/           # 截图等文档资源
 │   ├── 冰川蓝.png
@@ -39,6 +56,10 @@
 | ⚡ 性能优化 | 多线程并行读取元数据，400+ 首歌秒级加载，主线程零阻塞 |
 | ⌨️ 快捷键 | 空格：播放/暂停；←/→：切曲；↑/↓：调节音量 |
 | 🪟 无边框窗口 | 自定义标题栏，支持八方向边缘缩放 |
+| 🧹 音乐整理 | 文件名清理、标签修复、歌词匹配、分类归档和 CSV 报告 |
+| 🛡️ 错误保护 | 监听多媒体解码错误；检测到坏帧时修复并继续播放 |
+
+音乐整理只需选择原始音乐目录和整理输出目录。程序会在输出目录中创建并自动清理临时工作区，原始音频不会被移动或修改。
 
 ## 🚀 快速开始
 
@@ -80,7 +101,7 @@ python main.py
 
 本项目的用户界面灵感来源于 🎵智能音乐播放器，并在此基础上进行了重新设计与修改，特此致谢。
 
-依赖框架：PySide6、Pillow、Mutagen、Python 3.12。
+依赖框架：PySide6、Pillow、Mutagen、Python 3.12、imageio-ffmpeg。
 
 ## ⭐ Star
 
