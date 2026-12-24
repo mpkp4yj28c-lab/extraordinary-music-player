@@ -16,6 +16,9 @@
 
 ```text
 仓库根目录/
+├── images/           # 截图等文档资源
+│   ├── 冰川蓝.png
+│   └── 复古木.png
 ├── main.py           # 应用入口
 ├── music_player/
 │   ├── audio_preflight.py       # imageio_ffmpeg 修复播放坏帧
@@ -35,9 +38,6 @@
 │       └── dialog.py
 ├── requirements.txt  # Python 依赖
 ├── README.md         # 项目介绍与界面截图
-├── images/           # 截图等文档资源
-│   ├── 冰川蓝.png
-│   └── 复古木.png
 └── 非凡logo.png      # 品牌 Logo
 ```
 
